@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-image: url('background.jpeg');background-repeat: no-repeat;background-size: cover; ">
+<h1 style="color:white;"><center> Please use the navigation button to move the car</center></h1>
+<form>
+    <center>
+    <input type="button" style="background-color: rgb(20, 118, 230); width:100px; height:30px; border-radius: 12px;" value="Start" onclick="start()"/>
+    <input type="button" value="Stop" style="background-color: red; width:100px; height:30px; border-radius: 12px;" onclick="stop()"/>
+    <input type="button" value="Reverse" style="background-color:lightblue;width:100px; height:30px; border-radius: 12px;"  onclick="reverse()"/>
+    <input type="button" value="Restart" style="background-color: rgb(45, 244, 81); width:100px; height:30px; border-radius: 12px;" onclick="init()"/>
+    </center>
+    <br><br><br><br><br><br><br><br><br><br><br>
+    <img id="myimge" src="car.png"/>
+</form>
+    <script>
+        var animation;
+        function init(){
+            img = document.getElementById('myimge');
+            img.style.position= 'absolute';
+            img.style.left = '0px';
+        }
+
+        window.onload = init;
+        function start() {
+            img.style.left = parseInt(img.style.left) + 10 + 'px';
+            animation = setTimeout(start, 50);
+        }
+
+        function stop(){
+            clearTimeout(animation);
+            
+        }
+
+       function reverse(){
+        img.style.left= parseInt(img.style.left)+ -10 + 'px';
+        animation = setTimeout(reverse, 50);
+       }
+
+    </script>
+
+
+    
+</body>
+</html>
